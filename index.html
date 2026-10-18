@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Result Management System</h1>
+            <p>Add, manage, and calculate student grades with automated persistent storage.</p>
+        </header>
+
+        <!-- Form Section -->
+        <section class="card">
+            <h2>Add / Manage Record</h2>
+            <form id="student-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="rollNo">Roll Number</label>
+                        <input type="number" id="rollNo" placeholder="e.g. 101" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g. Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="math">Math Marks (0-100)</label>
+                        <input type="number" id="math" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="science">Science Marks (0-100)</label>
+                        <input type="number" id="science" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="english">English Marks (0-100)</label>
+                        <input type="number" id="english" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                </div>
+                <button type="submit" id="submit-btn" class="btn primary-btn">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="controls-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search by Roll No or Name..." onkeyup="searchStudents()">
+            <button class="btn secondary-btn" onclick="clearAllRecords()">Clear All Data</button>
+        </section>
+
+        <!-- Results Table -->
+        <section class="card table-container">
+            <h2>Student Results</h2>
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Math</th>
+                        <th>Science</th>
+                        <th>English</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamic rows inserted via JavaScript -->
+                </tbody>
+            </table>
+            <p id="noDataMessage" class="no-data">No student records available.</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
